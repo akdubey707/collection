@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ankit's Outstation Trip Checklist</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; padding: 30px 16px; color: #1e293b; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border-radius: 16px; padding: 28px 28px 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(79,70,229,0.3); }
+    .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
+    .header p { font-size: 0.92rem; opacity: 0.85; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 12px; font-size: 0.8rem; margin-top: 10px; }
+    .section { background: white; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; color: #4f46e5; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #ede9fe; }
+    .sub-label { font-size: 0.78rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 8px; }
+    .task { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
+    .task:last-child { border-bottom: none; }
+    .task input[type="checkbox"] { width: 18px; height: 18px; accent-color: #4f46e5; cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+    .task label { font-size: 0.92rem; color: #334155; cursor: pointer; line-height: 1.5; }
+    .task input:checked + label { text-decoration: line-through; color: #94a3b8; }
+    .progress-bar-wrap { background: #ede9fe; border-radius: 10px; height: 10px; margin-top: 4px; overflow: hidden; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed); border-radius: 10px; transition: width 0.4s ease; }
+    .progress-text { font-size: 0.82rem; color: #6366f1; margin-top: 8px; text-align: right; font-weight: 600; }
+    .footer { text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Ankit's Trip Checklist</h1>
+    <p>2-Day Official Outstation - Training/Workshop</p>
+    <span class="badge">Mar 26-27, 2026</span>
+    <div style="margin-top:14px;">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+      <div class="progress-text" id="progressText">0% complete</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Before You Leave</div>
+    <div class="sub-label">Work and Documents</div>
+    <div class="task"><input type="checkbox" id="t1"><label for="t1">Confirm training/workshop venue, timings and contact person</label></div>
+    <div class="task"><input type="checkbox" id="t2"><label for="t2">Carry printed or digital copies of registration/invite letter</label></div>
+    <div class="task"><input type="checkbox" id="t3"><label for="t3">Prepare any materials, presentations, or notes for the workshop</label></div>
+    <div class="task"><input type="checkbox" id="t4"><label for="t4">Inform your team/manager about your absence and delegate tasks</label></div>
+    <div class="task"><input type="checkbox" id="t5"><label for="t5">Set out-of-office auto-reply on email</label></div>
+    <div class="sub-label">Travel and Stay</div>
+    <div class="task"><input type="checkbox" id="t6"><label for="t6">Book train/flight/cab tickets (if not done)</label></div>
+    <div class="task"><input type="checkbox" id="t7"><label for="t7">Confirm hotel booking and note the address</label></div>
+    <div class="task"><input type="checkbox" id="t8"><label for="t8">Check-in online for flight/train if applicable</label></div>
+    <div class="task"><input type="checkbox" id="t9"><label for="t9">Keep travel IDs ready (Aadhaar, PAN, or company ID)</label></div>
+    <div class="sub-label">Packing</div>
+    <div class="task"><input type="checkbox" id="t10"><label for="t10">Formal clothes for 2 days (office-appropriate)</label></div>
+    <div class="task"><input type="checkbox" id="t11"><label for="t11">Laptop + charger</label></div>
+    <div class="task"><input type="checkbox" id="t12"><label for="t12">Notebook and pen</label></div>
+    <div class="task"><input type="checkbox" id="t13"><label for="t13">Phone charger + power bank</label></div>
+    <div class="task"><input type="checkbox" id="t14"><label for="t14">Any printed documents or handouts</label></div>
+    <div class="task"><input type="checkbox" id="t15"><label for="t15">Toiletries and medications</label></div>
+    <div class="task"><input type="checkbox" id="t16"><label for="t16">Earphones/headphones</label></div>
+    <div class="task"><input type="checkbox" id="t17"><label for="t17">Cash + card (check if ATMs available at destination)</label></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Day 1 - On the Road</div>
+    <div class="task"><input type="checkbox" id="t18"><label for="t18">Start early to reach venue on time</label></div>
+    <div class="task"><input type="checkbox" id="t19"><label for="t19">Check in to hotel, freshen up</label></div>
+    <div class="task"><input type="checkbox" id="t20"><label for="t20">Attend workshop - take notes actively</label></div>
+    <div class="task"><input type="checkbox" id="t21"><label for="t21">Network with attendees (collect contacts / LinkedIn connections)</label></div>
+    <div class="task"><input type="checkbox" id="t22"><label for="t22">Save all bills/receipts for reimbursement</label></div>
+    <div class="task"><input type="checkbox" id="t23"><label for="t23">Update manager/team on day's progress if needed</label></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Day 2 - Wrapping Up</div>
+    <div class="task"><input type="checkbox" id="t24"><label for="t24">Attend remaining workshop sessions</label></div>
+    <div class="task"><input type="checkbox" id="t25"><label for="t25">Collect certificate of participation (if applicable)</label></div>
+    <div class="task"><input type="checkbox" id="t26"><label for="t26">Gather any workshop materials or handouts</label></div>
+    <div class="task"><input type="checkbox" id="t27"><label for="t27">Check hotel checkout time and arrange pickup/cab</label></div>
+    <div class="task"><input type="checkbox" id="t28"><label for="t28">Final room check before leaving (chargers, belongings)</label></div>
+    <div class="task"><input type="checkbox" id="t29"><label for="t29">Head back - confirm return travel</label></div>
+  </div>
+  <div class="section">
+    <div class="section-title">After You Return</div>
+    <div class="task"><input type="checkbox" id="t30"><label for="t30">Submit travel expense report with receipts</label></div>
+    <div class="task"><input type="checkbox" id="t31"><label for="t31">Share key learnings with your team</label></div>
+    <div class="task"><input type="checkbox" id="t32"><label for="t32">Follow up with new contacts made during the workshop</label></div>
+    <div class="task"><input type="checkbox" id="t33"><label for="t33">Update your manager with a brief summary</label></div>
+  </div>
+  <div class="footer">Have a productive trip!</div>
+</div>
+<script>
+  const total = 33;
+  function update() {
+    const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+    const pct = Math.round((checked / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '% complete (' + checked + '/' + total + ' tasks)';
+  }
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', update));
+</script>
+</body>
+</html>
